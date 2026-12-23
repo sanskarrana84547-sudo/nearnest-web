@@ -22,6 +22,8 @@
   <meta property="og:title" content="🎁 NearNest Referral Festival — Unlock 100 Bonus Coins!" />
   <meta property="og:description" content="Verified Hostels, Rooms, Gyms, Tiffins & Bike Rentals near you. Sign up with my invite link & get 100 Bonus Coins!" />
   <meta property="og:image" content="https://nearnest-web.vercel.app/banner.jpg" />
+  <meta property="og:image:secure_url" content="https://nearnest-web.vercel.app/banner.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -41,13 +43,13 @@
       inset: 0;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-    /* Clips Streamlit's white border & bottom "Built with Streamlit / Fullscreen" bar */
+    /* Clips Streamlit's white border & bottom bar without cutting off bottom nav labels */
     #app-frame {
       position: fixed;
-      top: -2px;
-      left: -2px;
-      width: calc(100vw + 4px);
-      height: calc(100dvh + 52px);
+      top: -4px;
+      left: -4px;
+      width: calc(100vw + 8px);
+      height: calc(100dvh + 38px);
       border: none;
       display: block;
       background: #0F172A;
@@ -98,6 +100,7 @@
   ></iframe>
 
   <script>
+    // 1. Forward ?ref=CODE seamlessly into the embedded app
     const params = new URLSearchParams(window.location.search);
     const refCode = params.get("ref");
     const frame = document.getElementById("app-frame");
@@ -105,12 +108,14 @@
       frame.src = "https://nearnest-stays.streamlit.app/?embed=true&embed_options=dark_theme&page=account&ref=" + encodeURIComponent(refCode);
     }
 
+    // 2. Register Service Worker for native PWA installation
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
       });
     }
 
+    // 3. Show floating "Install NearNest App" button when installable
     let deferredPrompt = null;
     const installBar = document.getElementById("install-bar");
     const closeBtn = document.getElementById("close-install");
