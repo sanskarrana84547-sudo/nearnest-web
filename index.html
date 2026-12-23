@@ -3,101 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="google-site-verification" content="Rnp81UnTHVTJTyHlfvzR0d1JfpcoR1CbuUVWdv1oEq4" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎁 NearNest Referral Offer — Get 100 Bonus Coins Instantly!</title>
-  <meta name="description" content="Verified Hostels, Rooms, PGs, Homestyle Tiffin & Bike Rentals near your campus. Join via invite link & unlock 100 Bonus Coins!" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google-site-verification" content="Rnp8IuNTHVTJTyHlfvzR0d1JfpcORICbUVWdVloEq4" />
+  <title>NearNest – Verified Hostels, Rooms, Tiffin & Local Services</title>
+  <meta name="description" content="Verified Hostels, Rooms, PGs, Gyms, Homestyle Tiffin & Bike Rentals near your campus. Join via invite link & unlock 100 Bonus Coins!" />
 
-  <!-- WhatsApp, Telegram & Social Media Rich Preview Card -->
+  <!-- PWA App Settings -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NearNest" />
+  <link rel="apple-touch-icon" href="/icon.png" />
+
+  <!-- WhatsApp & Social Media Rich Preview -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://nearnest-web.vercel.app/" />
   <meta property="og:site_name" content="NearNest India" />
   <meta property="og:title" content="🎁 NearNest Referral Festival — Unlock 100 Bonus Coins!" />
-  <meta property="og:description" content="Verified Hostels, Rooms, Tiffins & Bike Rentals near you. Sign up with my invite link & get 100 Bonus Coins + 50% Advance Booking!" />
-    <meta property="og:image" content="https://nearnest-web.vercel.app/banner.png" />
-
+  <meta property="og:description" content="Verified Hostels, Rooms, Gyms, Tiffins & Bike Rentals near you. Sign up with my invite link & get 100 Bonus Coins!" />
+  <meta property="og:image" content="https://nearnest-web.vercel.app/banner.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="🎁 NearNest Referral Festival — Unlock 100 Bonus Coins!" />
-    <meta name="twitter:image" content="https://nearnest-web.vercel.app/banner.png" />
-
-  <meta name="twitter:image" content="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&h=630&q=90" />
+  <meta name="twitter:description" content="Verified Hostels, Rooms, Gyms, Tiffins & Bike Rentals near you. Join & get 100 Bonus Coins!" />
+  <meta name="twitter:image" content="https://nearnest-web.vercel.app/banner.jpg" />
 
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: #0F172A;
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 20px;
-      text-align: center;
-    }
-    .card {
-      max-width: 440px;
+    html, body {
       width: 100%;
-      background: linear-gradient(145deg, #1E293B 0%, #1E1B4B 100%);
-      border: 1.5px solid rgba(251, 191, 36, 0.45);
-      border-radius: 22px;
-      padding: 30px 22px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+      height: 100%;
+      background: #0F172A;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
-    .pill {
-      display: inline-block;
+    #app-frame {
+      width: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+      background: #0F172A;
+    }
+    #install-bar {
+      display: none;
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 99999;
       background: #FBBF24;
       color: #0F172A;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 4px 12px;
+      border: 2px solid #0F172A;
       border-radius: 999px;
-      margin-bottom: 12px;
-      letter-spacing: 0.3px;
-    }
-    h1 { font-size: 1.85rem; margin-bottom: 10px; }
-    h1 span { color: #FBBF24; }
-    p { color: #CBD5E1; font-size: 14px; line-height: 1.6; margin-bottom: 22px; }
-    .btn {
-      display: inline-block;
-      background: #FBBF24;
-      color: #0F172A;
-      text-decoration: none;
+      padding: 8px 16px;
+      font-size: 13px;
       font-weight: 800;
-      padding: 14px 28px;
-      border-radius: 12px;
-      font-size: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+      cursor: pointer;
+      align-items: center;
+      gap: 8px;
+    }
+    #close-install {
+      background: #0F172A;
+      color: #FBBF24;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-left: 4px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="pill">🎁 +100 WELCOME BONUS COINS</div>
-    <h1>NearNest<span>.</span></h1>
-    <p id="sub-txt">Opening verified Hostels, Rooms, Homestyle Tiffin & Bike Rentals near your campus...</p>
-    <a id="go-btn" class="btn" href="https://nearnest-stays.streamlit.app/">🚀 Open NearNest App →</a>
-  </div>
+  <button id="install-bar" type="button">
+    <span>📲 Install NearNest App</span>
+    <span id="close-install" title="Dismiss">✕</span>
+  </button>
+
+  <iframe
+    id="app-frame"
+    src="https://nearnest-stays.streamlit.app/?embed=true"
+    allow="geolocation; camera; microphone; clipboard-write"
+    allowfullscreen
+  ></iframe>
 
   <script>
+    // 1. Forward ?ref=CODE seamlessly into the embedded app
     const params = new URLSearchParams(window.location.search);
     const refCode = params.get("ref");
-    const targetUrl = refCode
-      ? "https://nearnest-stays.streamlit.app/?page=account&ref=" + encodeURIComponent(refCode)
-      : "https://nearnest-stays.streamlit.app/";
-
-    const btn = document.getElementById("go-btn");
-    btn.href = targetUrl;
+    const frame = document.getElementById("app-frame");
     if (refCode) {
-      document.getElementById("sub-txt").innerHTML =
-        "Invite Code <b>" + refCode + "</b> applied! Opening signup to claim your <b>100 Bonus Coins</b>...";
-      btn.textContent = "🎁 Claim 100 Bonus Coins →";
+      frame.src = "https://nearnest-stays.streamlit.app/?embed=true&page=account&ref=" + encodeURIComponent(refCode);
     }
 
-    setTimeout(() => {
-      window.location.replace(targetUrl);
-    }, 900);
+    // 2. Register Service Worker for native PWA installation
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      });
+    }
+
+    // 3. Show floating "Install NearNest App" button when installable
+    let deferredPrompt = null;
+    const installBar = document.getElementById("install-bar");
+    const closeBtn = document.getElementById("close-install");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBar.style.display = "flex";
+    });
+
+    installBar.addEventListener("click", async (e) => {
+      if (e.target === closeBtn) {
+        installBar.style.display = "none";
+        return;
+      }
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === "accepted") {
+        installBar.style.display = "none";
+      }
+      deferredPrompt = null;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installBar.style.display = "none";
+    });
   </script>
 </body>
 </html>
