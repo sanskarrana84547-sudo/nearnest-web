@@ -2,23 +2,100 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NearNest – Verified Stays, Mess & Local Services</title>
   <meta name="google-site-verification" content="Rnp81UnTHVTJTyHlfvzR0d1JfpcoR1CbuUVWdv1oEq4" />
-  <meta name="description" content="Find verified hostels, rooms, PGs, homestyle tiffins & bike rentals near you. Book directly with owners at 50% advance." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎁 NearNest Referral Offer — Get 100 Bonus Coins Instantly!</title>
+  <meta name="description" content="Verified Hostels, Rooms, PGs, Homestyle Tiffin & Bike Rentals near your campus. Join via invite link & unlock 100 Bonus Coins!" />
+
+  <!-- WhatsApp, Telegram & Social Media Rich Preview Card -->
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nearnest-web.vercel.app/" />
   <meta property="og:site_name" content="NearNest India" />
-  <meta property="og:title" content="NearNest – Verified Hostels, Rooms, Tiffin & Local Services" />
-  <meta property="og:description" content="Explore verified stays, weekly tiffin menus & daily essentials near you. Book safely with 50% advance." />
-  <meta property="og:image" content="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1200&h=630&q=85" />
+  <meta property="og:title" content="🎁 NearNest Referral Festival — Unlock 100 Bonus Coins!" />
+  <meta property="og:description" content="Verified Hostels, Rooms, Tiffins & Bike Rentals near you. Sign up with my invite link & get 100 Bonus Coins + 50% Advance Booking!" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&h=630&q=90" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
   <meta name="twitter:card" content="summary_large_image" />
-  <meta http-equiv="refresh" content="1; url=https://nearnest-stays.streamlit.app/" />
+  <meta name="twitter:title" content="🎁 NearNest Referral Festival — Unlock 100 Bonus Coins!" />
+  <meta name="twitter:description" content="Verified Hostels, Rooms, Tiffins & Bike Rentals near you. Join & get 100 Bonus Coins!" />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1200&h=630&q=90" />
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0F172A;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      max-width: 440px;
+      width: 100%;
+      background: linear-gradient(145deg, #1E293B 0%, #1E1B4B 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-radius: 22px;
+      padding: 30px 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+    .pill {
+      display: inline-block;
+      background: #FBBF24;
+      color: #0F172A;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    h1 { font-size: 1.85rem; margin-bottom: 10px; }
+    h1 span { color: #FBBF24; }
+    p { color: #CBD5E1; font-size: 14px; line-height: 1.6; margin-bottom: 22px; }
+    .btn {
+      display: inline-block;
+      background: #FBBF24;
+      color: #0F172A;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+  </style>
 </head>
-<body style="background:#0F172A;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;">
-  <div>
-    <h2>Opening NearNest...</h2>
-    <a href="https://nearnest-stays.streamlit.app/" style="background:#FBBF24;color:#0F172A;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold;">Open NearNest App →</a>
+<body>
+  <div class="card">
+    <div class="pill">🎁 +100 WELCOME BONUS COINS</div>
+    <h1>NearNest<span>.</span></h1>
+    <p id="sub-txt">Opening verified Hostels, Rooms, Homestyle Tiffin & Bike Rentals near your campus...</p>
+    <a id="go-btn" class="btn" href="https://nearnest-stays.streamlit.app/">🚀 Open NearNest App →</a>
   </div>
-  <script>window.location.replace("https://nearnest-stays.streamlit.app/");</script>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const refCode = params.get("ref");
+    const targetUrl = refCode
+      ? "https://nearnest-stays.streamlit.app/?page=account&ref=" + encodeURIComponent(refCode)
+      : "https://nearnest-stays.streamlit.app/";
+
+    const btn = document.getElementById("go-btn");
+    btn.href = targetUrl;
+    if (refCode) {
+      document.getElementById("sub-txt").innerHTML =
+        "Invite Code <b>" + refCode + "</b> applied! Opening signup to claim your <b>100 Bonus Coins</b>...";
+      btn.textContent = "🎁 Claim 100 Bonus Coins →";
+    }
+
+    setTimeout(() => {
+      window.location.replace(targetUrl);
+    }, 900);
+  </script>
 </body>
 </html>
