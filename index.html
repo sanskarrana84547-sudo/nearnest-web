@@ -2,8 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="google-site-verification" content="Rnp81UnTHVTJTyHlfvzR0d1JfpcoR1CbuUVWdv1oEq4" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="google-site-verification" content="Rnp8IuNTHVTJTyHlfvzR0d1JfpcORICbUVWdVloEq4" />
   <title>NearNest – Verified Hostels, Rooms, Tiffin & Local Services</title>
   <meta name="description" content="Verified Hostels, Rooms, PGs, Gyms, Homestyle Tiffin & Bike Rentals near your campus. Join via invite link & unlock 100 Bonus Coins!" />
@@ -35,14 +34,20 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
-      height: 100%;
+      height: 100dvh;
       background: #0F172A;
       overflow: hidden;
+      position: fixed;
+      inset: 0;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
+    /* Clips Streamlit's white border & bottom "Built with Streamlit / Fullscreen" bar */
     #app-frame {
-      width: 100%;
-      height: 100dvh;
+      position: fixed;
+      top: -2px;
+      left: -2px;
+      width: calc(100vw + 4px);
+      height: calc(100dvh + 52px);
       border: none;
       display: block;
       background: #0F172A;
@@ -88,28 +93,24 @@
 
   <iframe
     id="app-frame"
-    src="https://nearnest-stays.streamlit.app/?embed=true"
+    src="https://nearnest-stays.streamlit.app/?embed=true&embed_options=dark_theme"
     allow="geolocation; camera; microphone; clipboard-write"
-    allowfullscreen
   ></iframe>
 
   <script>
-    // 1. Forward ?ref=CODE seamlessly into the embedded app
     const params = new URLSearchParams(window.location.search);
     const refCode = params.get("ref");
     const frame = document.getElementById("app-frame");
     if (refCode) {
-      frame.src = "https://nearnest-stays.streamlit.app/?embed=true&page=account&ref=" + encodeURIComponent(refCode);
+      frame.src = "https://nearnest-stays.streamlit.app/?embed=true&embed_options=dark_theme&page=account&ref=" + encodeURIComponent(refCode);
     }
 
-    // 2. Register Service Worker for native PWA installation
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
       });
     }
 
-    // 3. Show floating "Install NearNest App" button when installable
     let deferredPrompt = null;
     const installBar = document.getElementById("install-bar");
     const closeBtn = document.getElementById("close-install");
