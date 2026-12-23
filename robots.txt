@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nearnest-web.vercel.app/sitemap.xml
